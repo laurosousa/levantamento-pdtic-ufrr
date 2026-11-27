@@ -992,3 +992,4 @@ a { color: inherit; }
 @media (max-width: 760px) {
   .choice-grid { grid-template-columns: 1fr; }
 }
+.readiness-band + .privacy-strip, .welcome-back + .privacy-strip { margin-top: 32px; }

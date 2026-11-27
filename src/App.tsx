@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   Activity, ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2,
-  ChevronDown, CircleHelp, ClipboardCheck, FileText, Info, LockKeyhole,
+  ChevronDown, CircleHelp, ClipboardCheck, FileText, LockKeyhole,
   Menu, ShieldCheck, Save, RotateCcw, Layers,
 } from 'lucide-react';
 import { sendSubmission, useConfig } from '@/lib/api';
@@ -214,24 +214,6 @@ function HomePage() {
         <button type="button" className="button button-primary" onClick={continueWhereStopped} data-testid="button-continue">Continuar de onde parei <ArrowRight size={16} /></button>
       </section>}
       {configQuery.isError && <ErrorState retry={() => configQuery.refetch()} message="A configuração do formulário não respondeu. Tente atualizar a página." />}
-
-      <section className="intro-grid">
-        <div className="intro-block">
-          <span className="section-number">PROPÓSITO</span>
-          <h2 className="serif">Quem conhece<br />o trabalho da unidade<br />sabe o que falta.</h2>
-          <p>Este levantamento tem por objetivo identificar necessidades institucionais relacionadas aos processos de ensino, pesquisa, extensão, assistência estudantil e gestão acadêmica.</p>
-          <p className="intro-note"><Info size={15} /> Solicitações de equipamentos (computadores, notebooks, impressoras, projetores e similares) serão tratadas em planejamento específico de infraestrutura e não constituem o foco principal deste levantamento.</p>
-        </div>
-        <div className="four-dimensions">
-          <span className="section-number">PARTES DO FORMULÁRIO</span>
-          <div className="dimension-list">
-            {parts.map((part) => <div className="dimension-row" key={part.id}>
-              <span className="dimension-index">{part.index}</span><div><b>{part.label}</b><p>{part.description}</p></div><ArrowUpRight size={16} />
-            </div>)}
-          </div>
-          <div className="rating-key"><span className="rating-key-dot" /> A Parte IV muda conforme o tipo de unidade</div>
-        </div>
-      </section>
 
       <section className="privacy-strip">
         <div className="privacy-mark"><LockKeyhole size={19} /></div>
