@@ -12,6 +12,17 @@
  * Abas criadas automaticamente: "Respostas" (uma linha por unidade) e "Resumo" (contagens).
  */
 
+// ID da planilha: o trecho do endereço da planilha entre /d/ e /edit.
+// Só é necessário se o script foi criado fora do menu Extensões > Apps Script da planilha.
+var SHEET_ID = '';
+
+function book_() {
+  var book = SpreadsheetApp.getActiveSpreadsheet();
+  if (book) return book;
+  if (!SHEET_ID) throw new Error('O script não está ligado a uma planilha. Preencha SHEET_ID no topo do Codigo.gs.');
+  return SpreadsheetApp.openById(SHEET_ID);
+}
+
 var UNIT_TYPES = {
   graduacao: 'Coordenação de Curso de Graduação',
   pos_graduacao: 'Coordenação de Programa de Pós-Graduação',
@@ -92,7 +103,7 @@ function headers_() {
 }
 
 function responsesSheet_() {
-  var book = SpreadsheetApp.getActiveSpreadsheet();
+  var book = book_();
   var sheet = book.getSheetByName('Respostas');
   var head = headers_();
   if (!sheet) {
@@ -162,7 +173,7 @@ function validate_(input) {
 
 /** Recalcula a aba "Resumo". Roda sozinho a cada resposta; também pode ser executado pelo menu do Apps Script. */
 function atualizarResumo() {
-  var book = SpreadsheetApp.getActiveSpreadsheet();
+  var book = book_();
   var data = responsesSheet_().getDataRange().getValues();
   var head = data[0];
   var rows = data.slice(1);
